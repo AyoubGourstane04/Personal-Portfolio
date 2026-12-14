@@ -1,24 +1,21 @@
-import {Hero} from "@/sections/Hero"
-import {Navbar} from "@/layout/Navbar"
-import {About} from "@/sections/About"
-import { Projects } from "@/sections/Projects";
-import { Experience } from "@/sections/Experience";
-import { Contact } from "@/sections/Contact";
-import {Footer} from "@/layout/Footer"
+﻿import { Navbar } from './layout/Navbar'
+import { Hero } from './sections/Hero'
+import { Projects } from './sections/Projects'
+import { Experience } from './sections/Experience'
+import { About } from './sections/About'
+import { Contact } from './sections/Contact'
+import { Footer } from './layout/Footer'
 
-
-function App() {
-  return <div className="min-h-screen overflow-x-hidden">
+export default function App() {
+  return <>
     <Navbar />
     <main>
       <Hero />
-      <About />
       <Projects />
       <Experience />
+      <About />
       <Contact />
     </main>
-    <Footer/>
-  </div>
+    <Footer />
+  </>
 }
-
-export default App

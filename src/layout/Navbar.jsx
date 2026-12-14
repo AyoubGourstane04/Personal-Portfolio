@@ -1,76 +1,20 @@
-import { Button } from "@/components/Button";
-import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+﻿import { Download, Menu, X } from 'lucide-react'
+import { useState } from 'react'
 
-const navLinks = [
-    {href : "#about", label: "About"},
-    {href : "#projects", label: "Projects"},
-    {href : "#experience", label: "Experience"},
-];
-
-
-
-export const Navbar = () => {
-
-    const [isMobileMenuOpen, SetIsMobileMenuOpen] = useState(false);
-    const [isScrolled, SetIsScrolled] = useState(false);
-
-    useEffect (() => {
-        const handleScroll = () => {
-            SetIsScrolled(window.scrollY > 50);
-        };
-
-        window.addEventListener("scroll",  handleScroll);
-        return () => window.removeEventListener("scroll",  handleScroll);
-
-    }, []);
-    return <header className={`fixed top-0 left-0 right-0 transition-all duration-500 ${isScrolled? "glass-strong py-3" : "bg-transparent py-5"} z-50`}>
-        <nav className="container mx-auto px-6 flex items-center justify-between">
-            <a href="#" className="text-xl font-bold tracking-tight hover:text-primary">
-                AG <span className="text-primary">.</span>
-            </a>
-
-            {/* Desktop Nav */}
-            <div className="hidden md:flex items-center gap-1">
-                <div className="glass rounded-full px-2 py-1 flex items-center gap-1">
-                    {navLinks.map((link, index) => (
-                        <a href={link.href} key={index} className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground rounded-full bg-surface">
-                            {link.label}
-                        </a>
-                    ))}
-                </div>
-            </div>
-
-            {/* CTA Button */}
-            <div className="hidden md:block">
-                <Button size="sm" onClick={() => {
-                    document.getElementById("contact").scrollIntoView({behavior: "smooth"})
-                }}>
-                    Contact Me
-                </Button>
-            </div>
-
-            {/* Mobile Menu Nav */}
-            <button className="md:hidden p-2 text-foreground cursor-pointer" onClick={() => SetIsMobileMenuOpen((previous) => !previous)}>
-                  {isMobileMenuOpen ? <X size={24}/> : <Menu size={24}/>}
-            </button>
-
-        </nav>
-
-
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-            <div className="md:hidden glass-strong animate-fade-in">
-                <div className="container mx-auto px-6 py-6 flex flex-col gap-4">
-                    {navLinks.map((link, index) => (
-                        <a href={link.href} key={index} className="text-lg text-muted-foreground hover:text-foreground py-2" onClick={() => isMobileMenuOpen(false)}>
-                            {link.label}
-                        </a>
-                    ))}
-                    <Button onClick={() => isMobileMenuOpen(false)}>Contact Me</Button>
-                </div>
-            </div>
-        )}
-
-    </header>
-};
+export function Navbar() {
+  const [open, setOpen] = useState(false)
+  return <header onKeyDown={e => { if (e.key === 'Escape') setOpen(false) }}>
+    <div className="bar">
+      <a className="brand" href="#home" onClick={() => setOpen(false)} aria-label="Ayoub Gourstane home">
+        <img src="/mark.svg" width="34" height="34" alt="" /> Ayoub<span>.</span>
+      </a>
+      <nav id="navigation" className={open ? 'open' : ''}>
+        {['Projects', 'Experience', 'About', 'Contact'].map(label =>
+          <a key={label} href={'#' + label.toLowerCase()} onClick={() => setOpen(false)}>{label}</a>)}
+      </nav>
+      <a className="outline cv" href="/CV_Ayoub_Gourstane.pdf" download>Download CV <Download /></a>
+      <button className="menu" aria-label="Toggle navigation" aria-expanded={open}
+        aria-controls="navigation" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+    </div>
+  </header>
+}
