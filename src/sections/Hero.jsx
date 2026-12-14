@@ -17,6 +17,8 @@ export function Hero() {
         </div>
       </div>
     </div>
-    <img className="art" src="/stack.svg" alt="" fetchPriority="high" />
+    <div className="portrait">
+      <img src="/profile.jpeg" alt="Ayoub Gourstane" fetchPriority="high" />
+    </div>
   </section>
 }

@@ -44,7 +44,7 @@ svg { width: 18px; height: 18px; stroke-width: 1.8 }
 .outline { border: 1px solid #394356; background:#ffffff03 }
 .outline:hover { border-color: var(--blue); background:#14213b }
 header { position: sticky; top: 0; background:#080c15ed; backdrop-filter:blur(18px); border-bottom:1px solid var(--line); z-index:2 }
-.bar, nav, .actions, .heading, .links, .social, footer, .bio { display:flex; align-items:center }
+.bar, nav, .actions, .heading, .links, .social, footer { display:flex; align-items:center }
 .bar, footer, .heading { justify-content:space-between }
 .bar { height:76px }
 .brand { font:700 1.5rem Space,sans-serif; letter-spacing:-1px; gap:0 }
@@ -65,7 +65,31 @@ p,dd,small,footer,nav a { color:var(--muted) }
 .actions { gap:14px; flex-wrap:wrap }
 .social { padding-left:22px; margin-left:8px; border-left:1px solid #354055; gap:20px; color:#c3cee3 }
 .social svg, .menu svg { width:22px; height:22px }
-.art { width:108%; margin-left:-4%; pointer-events:none }
+.portrait {
+  position:relative;
+  isolation:isolate;
+  justify-self:center;
+  width:min(72%,360px);
+  padding:7px;
+  border:1px solid #639aff80;
+  border-radius:36px;
+  box-shadow:0 20px 80px #1769ff38;
+}
+.portrait::before {
+  content:"";
+  position:absolute;
+  inset:-15% -32%;
+  background:url(/stack.svg) center / contain no-repeat;
+  opacity:.36;
+  z-index:-1;
+}
+.portrait img {
+  display:block;
+  width:100%;
+  aspect-ratio:4 / 5;
+  object-fit:cover;
+  border-radius:29px;
+}
 
 #projects { padding-top:54px }
 h2 { font-size:clamp(2rem,3.5vw,2.85rem); margin-bottom:36px }
@@ -93,8 +117,7 @@ li { padding:4px 10px; color:#b1ceff; background:#192945; border-radius:6px; fon
 .row+.row { border-top:1px solid var(--line); margin-top:10px }
 small,strong { display:block; margin-top:6px }
 .split { gap:8% }
-.bio { gap:18px; margin-bottom:24px }
-.bio img { width:82px; height:94px; object-fit:cover; border-radius:12px }
+.bio { margin-bottom:24px }
 .bio h3 { font-size:1.15rem; margin-bottom:6px }
 .bio p,dd { font-size:.94rem }
 dt { font-weight:800; margin-bottom:4px }
@@ -121,11 +144,12 @@ footer { padding:30px 0; font-size:.85rem }
   nav { display:none; position:absolute; inset:100% 0 auto; background:var(--bg); border-bottom:1px solid var(--line); padding:22px }
   nav.open { display:grid; text-align:center }
   #home,.grid,.split,.row { grid-template-columns:1fr }
-  #home { padding:48px 0 20px }
+  #home { padding:32px 0 48px; gap:28px }
   h1 { font-size:clamp(3.35rem,16vw,5.5rem) }
   .intro { font-size:1rem; margin:16px 0 24px }
   .status { font-size:.79rem }
-  .art { width:min(100%,390px); margin:0 auto }
+  .portrait { grid-row:1; width:min(52%,210px); border-radius:26px; padding:5px }
+  .portrait img { border-radius:21px }
   .actions { gap:10px }
   .actions a { font-size:.83rem; padding:0 13px }
   .social { width:auto; gap:16px; margin-left:8px }
